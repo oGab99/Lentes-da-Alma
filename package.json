@@ -1,0 +1,14 @@
+{
+  "name": "lentes-da-alma",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tabela de preços, orçamentos, clientes, serviços e relatórios da Lente da Alma",
+  "scripts": {
+    "build": "tailwindcss -i src/css/main.css -o dist/styles.css --minify",
+    "dev": "tailwindcss -i src/css/main.css -o dist/styles.css --watch",
+    "start": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

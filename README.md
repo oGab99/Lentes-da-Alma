@@ -13,9 +13,44 @@ Sistema da Lente da Alma (foto e vídeo) para organizar preços, orçamentos, cl
 
 ## Arquivos
 
-- `index.html`: a página inteira (HTML, CSS e JavaScript).
-- `logo.png` / `logo-light.png`: logo sem fundo, versão azul (fundo claro) e clara (fundo escuro).
-- `logo-pdf.jpg`: logo leve usada no PDF.
+```
+index.html            casca da página: cabeçalho, abas e onde as partes entram
+partes/               HTML de cada aba
+  precos.html  orcamento.html  clientes.html  servicos.html  relatorio.html
+src/css/              CSS com Tailwind, um arquivo por parte
+  main.css            junta tudo (ordem dos arquivos)
+  base.css            cores, campos, botões, tabelas e peças comuns
+  cabecalho.css  precos.css  orcamento.css  clientes.css  servicos.css  relatorio.css
+dist/styles.css       CSS final gerado pelo Tailwind (é o que a página carrega)
+js/                   JavaScript em módulos
+  main.js             início: carrega as partes, liga as abas e conecta aos dados
+  util.js             formatação de dinheiro, datas e quantidades
+  estado.js           dados em memória, salvar/excluir e redesenhar
+  abas.js  tema.js    troca de abas e de cor (azul / bege)
+  precos.js  orcamento.js  clientes.js  servicos.js  relatorio.js   uma por aba
+  pdf.js              gera o PDF do relatório
+  dados.js            conexão com o banco do Claude
+tailwind.config.js    cores e fontes da marca para o Tailwind
+logo.png / logo-light.png   logo sem fundo (azul e clara)
+logo-pdf.jpg          logo leve usada no PDF
+```
+
+## Mexer no CSS
+
+Depois de alterar algo em `src/css/`, gere o CSS de novo:
+
+```
+npm install
+npm run build      # ou npm run dev para gerar a cada alteração
+```
+
+## Abrir no computador
+
+As partes são carregadas com `fetch`, então a página precisa de um servidor (abrir o arquivo direto não funciona):
+
+```
+npm start          # abre em http://localhost:3000
+```
 
 ## Como roda
 

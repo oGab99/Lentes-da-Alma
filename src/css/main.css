@@ -1,0 +1,11 @@
+/* Ponto de entrada do CSS. O Tailwind junta tudo em dist/styles.css (npm run build). */
+@import "tailwindcss/base";
+@import "./base.css";
+@import "tailwindcss/components";
+@import "./cabecalho.css";
+@import "./precos.css";
+@import "./orcamento.css";
+@import "./clientes.css";
+@import "./servicos.css";
+@import "./relatorio.css";
+@import "tailwindcss/utilities";

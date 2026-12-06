@@ -1,0 +1,24 @@
+<section id="v-orcamento" class="band" hidden>
+  <h2>Orçamento por cliente</h2>
+  <p class="lead">Marque as quantidades dos serviços da tabela e veja na hora quanto o cliente vai pagar.</p>
+  <div class="grid">
+    <div id="pick"></div>
+    <aside class="vf" aria-live="polite">
+      <span class="c1"></span><span class="c2"></span>
+      <div class="rec"><i></i><span id="o-cli">Orçamento</span></div>
+      <div class="price" id="o-total">R$ 0,00</div>
+      <div class="sub" id="o-sub">Nenhum item escolhido</div>
+      <div class="brk" id="o-brk"></div>
+      <div class="row">
+        <label>Cliente já cadastrado<select id="o-sel" class="cli-sel"></select></label>
+        <label>Ou novo cliente<input id="o-nome" placeholder="Nome do cliente"></label>
+        <label>Desconto (%)<input type="number" id="o-desc" min="0" max="90" step="1" value="0"></label>
+      </div>
+      <div class="act">
+        <button class="btn" id="o-save" disabled>Salvar para o cliente</button>
+        <button class="btn ghost" id="o-copy" type="button" disabled>Copiar orçamento</button>
+      </div>
+      <div class="sub mt-2" id="o-msg"></div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+/* Orçamento: lista de itens com quantidade e o "visor" com o total. */
+.pick { @apply overflow-hidden rounded-[14px] border border-line; }
+.pick h4 { @apply leading-[normal] m-0 bg-zone px-3.5 py-2.5 font-display text-[14px] font-bold; }
+.it { @apply items-center gap-3 border-t border-line px-3.5 py-2.5; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; }
+.it b { @apply font-semibold; }
+.it .pr { @apply whitespace-nowrap text-[14px] tabular-nums text-mut; }
+.it input { @apply m-0 p-2 text-center; }
+.it.on { background: rgba(236, 143, 176, .1); }
+.it.on .qty { @apply border-pink; }
+
+/* Botões − e + com o número no meio */
+.qty { @apply flex items-center overflow-hidden rounded-[10px] border border-line bg-bg; }
+.qty button { @apply leading-[normal] min-h-[42px] w-[34px] cursor-pointer border-0 bg-transparent font-sans text-[18px] font-semibold text-ink hover:bg-zone; }
+.qty input { @apply min-h-[42px] w-11 rounded-none border-0 p-0; -moz-appearance: textfield; }
+.qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+/* Visor da câmera com o total */
+.vf { @apply sticky top-4 rounded-[18px] bg-vf p-[26px] text-white; border: 1px solid color-mix(in srgb, #fff 8%, transparent); }
+.vf::before, .vf::after, .vf .c1, .vf .c2 { content: ""; @apply absolute h-[26px] w-[26px]; border: 3px solid rgba(255, 255, 255, .55); }
+.vf::before { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+.vf::after { top: 12px; right: 12px; border-left: 0; border-bottom: 0; }
+.vf .c1 { bottom: 12px; left: 12px; border-right: 0; border-top: 0; }
+.vf .c2 { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+.rec { @apply leading-[normal] flex items-center gap-2 font-sans text-[13px] font-semibold; color: #f6c3d5; }
+.rec i { @apply h-[9px] w-[9px] rounded-full bg-pink; animation: bl 1.4s infinite; }
+@keyframes bl { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .rec i { animation: none; } }
+.price { @apply mb-1.5 mt-3.5 whitespace-nowrap font-display font-extrabold leading-none tabular-nums; font-size: clamp(40px, 6vw, 58px); }
+.sub { @apply text-[14px]; color: #b8bec8; }
+.brk { @apply my-4; border-top: 1px solid rgba(255, 255, 255, .15); }
+.brk div { @apply flex justify-between gap-3 py-2 text-[15px]; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.brk b { @apply whitespace-nowrap font-semibold tabular-nums; }
+.vf label { color: #b8bec8; }
+.vf input { @apply text-white; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); }
+.vf input::placeholder { color: #a9b6cf; }
+.vf select { @apply text-white; background-color: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); }
+.vf select option { color: #15171c; }
+.vf .btn:not(.ghost) { @apply bg-pink; color: #132a4f; }
+.vf .btn:not(.ghost):hover { background: #e47aa0; }
+
+@media (max-width: 600px) {
+  .it { grid-template-columns: minmax(0, 1fr) auto; }
+  .it .pr { grid-column: 1; }
+}

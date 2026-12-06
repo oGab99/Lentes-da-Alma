@@ -1,0 +1,19 @@
+<section id="v-precos" class="band">
+  <h2>Tabela de preços</h2>
+  <p class="lead">Cadastre cada serviço que você vende com o preço fixo.</p>
+  <form class="form" id="fp">
+    <h3 id="fp-title">Novo serviço na tabela</h3>
+    <div class="row">
+      <label>Nome do serviço<input id="fp-nome" required placeholder="Ex.: Vídeo reels até 60s"></label>
+      <label>Categoria<select id="fp-tipo"></select></label>
+      <label>Preço fixo (R$)<input type="number" id="fp-preco" min="0" step="0.01" required></label>
+      <label>Cobrado por<select id="fp-un"><option>unidade</option><option>hora</option><option>diária</option><option>mês</option><option>pacote</option></select></label>
+    </div>
+    <label class="mt-3">O que inclui (opcional)<input id="fp-desc" placeholder="Ex.: roteiro, 1 dia de gravação, edição e 2 revisões"></label>
+    <div class="act">
+      <button class="btn">Salvar na tabela</button>
+      <button type="button" class="btn ghost" id="fp-cancel" hidden>Cancelar edição</button>
+    </div>
+  </form>
+  <div id="lista-precos"></div>
+</section>

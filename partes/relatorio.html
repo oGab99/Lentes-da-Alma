@@ -1,0 +1,21 @@
+<section id="v-relatorio" class="band" hidden>
+  <h2>Relatório para clientes</h2>
+  <p class="lead">Escolha os clientes e o período.</p>
+  <div class="rgrid">
+    <div class="form rsel">
+      <div class="rhead">
+        <h3>Clientes</h3>
+        <span><button type="button" class="ic" id="r-all">Todos</button><button type="button" class="ic" id="r-none">Nenhum</button></span>
+      </div>
+      <div id="r-clis" class="rclis"></div>
+      <div class="row mt-3.5">
+        <label>De<input type="date" id="r-de"></label>
+        <label>Até<input type="date" id="r-ate"></label>
+      </div>
+      <label class="mt-3">Status<select id="r-st"><option value="">Todos os serviços</option><option value="nao">Só não postados</option><option value="postado">Só postados</option></select></label>
+      <div class="act mt-4"><button type="button" class="btn" id="r-pdf" disabled>Gerar PDF</button></div>
+      <div class="note" id="r-msg"></div>
+    </div>
+    <div class="sheets" id="r-prev"></div>
+  </div>
+</section>

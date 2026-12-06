@@ -1,0 +1,22 @@
+/* Cabeçalho: faixa com a logo, seletor de cor e abas. */
+.top { @apply border-b border-line bg-band; color: var(--hd); padding: 18px max(5vw, 16px) 0; }
+.brand { @apply flex flex-wrap items-center justify-between gap-3; }
+.brand h1 { @apply font-extrabold leading-[0]; }
+.logo { @apply block w-auto; height: clamp(76px, 10vw, 108px); }
+
+/* Seletor de cor discreto (azul / bege) */
+.skin { @apply h-9 w-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 opacity-55; display: grid; transition: opacity .15s; }
+.skin:hover, .skin:focus-visible { @apply opacity-100; }
+.skin i { @apply h-4 w-4 rounded-full; background: #efecd9; box-shadow: 0 0 0 2px var(--cntbg), inset 0 0 0 1px rgba(0, 0, 0, .2); }
+:root[data-skin=bege] .skin i { background: #132a4f; }
+
+/* Abas */
+.tabs { @apply mt-[18px] flex gap-1 overflow-x-auto; }
+.tabs button {
+  @apply leading-[normal] min-h-[44px] flex-none cursor-pointer rounded-t-[10px] border-0 bg-transparent px-[18px] py-3 font-sans text-[15px] font-semibold;
+  color: var(--tab);
+}
+.tabs button[aria-selected=true] { @apply bg-bg text-ink; }
+.cnt { @apply ml-[7px] inline-block min-w-[20px] rounded-full px-1.5 text-center text-[12px] leading-5; background: var(--cntbg); }
+.cnt:empty { display: none; }
+.tabs button[aria-selected=true] .cnt { @apply bg-zone; }

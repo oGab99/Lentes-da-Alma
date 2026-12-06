@@ -1,0 +1,8 @@
+/* Serviços: formulário em 6 colunas e total do lançamento. */
+.g6 { @apply gap-3; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.g6 .s1 { grid-column: span 1; }
+.g6 .s2 { grid-column: span 2; }
+.g6 .s3 { grid-column: span 3; }
+@media (max-width: 700px) { .g6 .s1, .g6 .s2, .g6 .s3 { grid-column: span 3; } }
+.ftot { @apply leading-[normal] ml-auto font-display text-[18px] font-bold tabular-nums; }
+@media (max-width: 600px) { .ftot { @apply ml-0 w-full; } }

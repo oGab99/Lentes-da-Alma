@@ -1,0 +1,29 @@
+<section id="v-servicos" class="band" hidden>
+  <h2>Serviços</h2>
+  <p class="lead">Cada trabalho com cliente, tipo, preço, data e status.</p>
+  <div class="kpis" id="kpis"></div>
+  <form class="form" id="f">
+    <h3 id="f-title">Novo serviço</h3>
+    <div class="g6">
+      <label class="s3">Cliente já cadastrado<select id="f-sel" class="cli-sel"></select></label>
+      <label class="s3">Ou novo cliente<input id="f-cli" required placeholder="Nome do cliente"></label>
+      <label class="s3">Serviço da tabela<select id="f-cat"></select></label>
+      <label class="s1">Quantidade<input type="number" id="f-qtd" min="1" step="1" value="1" required></label>
+      <label class="s2">Preço unitário (R$)<input type="number" id="f-preco" min="0" step="0.01" required></label>
+      <label class="s3">Data<input type="date" id="f-data" required></label>
+      <label class="s3">Status<select id="f-status"><option value="nao">Não postado</option><option value="postado">Postado</option></select></label>
+    </div>
+    <div class="act">
+      <button class="btn">Salvar</button>
+      <span class="ftot" id="f-tot"></span>
+      <button type="button" class="btn ghost" id="f-cancel" hidden>Cancelar edição</button>
+    </div>
+  </form>
+  <div class="bar2">
+    <label>Buscar<input id="q" placeholder="Cliente ou serviço"></label>
+    <label>Tipo<select id="ft"><option value="">Todos</option></select></label>
+    <label>Status<select id="fs"><option value="">Todos</option><option value="nao">Não postado</option><option value="postado">Postado</option></select></label>
+    <label>Mês<input type="month" id="fm"></label>
+  </div>
+  <div id="lista"></div>
+</section>

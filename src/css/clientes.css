@@ -1,0 +1,13 @@
+/* Clientes: um cartão por cliente com total, barra de postado e serviços. */
+.cards { @apply gap-3.5; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.cli { @apply rounded-[14px] border border-line p-4; }
+.cli h3 { @apply text-[18px]; }
+.cli .tot { @apply leading-[normal] mb-1 mt-2 whitespace-nowrap font-display text-[28px] font-extrabold tabular-nums; }
+.meter { @apply mb-1.5 mt-2.5 flex h-2 overflow-hidden rounded bg-zone; }
+.meter span { @apply bg-ok; }
+.cli ul { @apply mb-0 mt-2.5 list-none p-0 text-[14px]; }
+.cli li { @apply flex items-start justify-between gap-2.5 border-t border-line py-1; }
+.cli li b { @apply whitespace-nowrap font-medium tabular-nums; }
+.cli li .st { @apply mt-0.5 min-h-[28px] px-2.5 py-[3px] text-[12px]; }
+.cli .ac { @apply flex flex-col items-end; }
+.cli .ac .ic { @apply min-h-[30px] px-1.5 py-0.5 text-[13px]; }
