@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lente da Alma · Serviços</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: estúdio de produção, direto e prático, ferramenta de trabalho diária.
+   IDEA: o visor de uma câmera: o total do cliente aparece dentro de cantos de enquadramento, com o ponto REC.
+   PICTURE: a tabela de preços como lista de itens; o orçamento com o total grande no visor.
+   COLOUR and TYPE: tinta grafite, branco, vermelho REC como acento; Archivo + Inter.
+   LAYOUT: faixa escura com abas; cada aba com resumo, formulário e lista. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101216);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5d6370,#9aa1ad);--line:light-dark(#e3e5ea,#262a33);--zone:light-dark(#f3f4f7,#181b21);--band:#132a4f;--rec:light-dark(#1c3a6e,#4a74c4);--pink:#ec8fb0;--bad:#d43c3c;--ok:#1f8a5b;--blue:light-dark(#2b59c3,#7a9cf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.top{background:var(--band);color:#fff;padding:22px max(5vw,16px) 0}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:clamp(26px,4vw,36px);font-weight:800}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px rgba(236,143,176,.35)}
+.brand small{color:#aeb4bf;font-size:14px}
+.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.tabs button{flex:none;background:transparent;color:var(--tab);border:0;padding:12px 18px;font:600 15px Inter,sans-serif;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.band{padding:clamp(24px,3.5vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mut);font-weight:500}
+input,select{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--rec);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.form{background:var(--zone);border-radius:14px;padding:16px;margin-bottom:22px}
+.form h3{font-size:18px;margin-bottom:12px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--zone);border-radius:14px;padding:16px}
+.kpi span{font-size:14px;color:var(--mut)}.kpi b{display:block;font:800 clamp(22px,3vw,30px) Archivo,sans-serif;white-space:nowrap;margin-top:4px}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.bar2>*{flex:1 1 160px}
+table{width:100%;border-collapse:collapse}
+th{font:600 13px Inter;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--zone);white-space:nowrap}
+.st{border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter;cursor:pointer;min-height:34px;white-space:nowrap}
+.st.p{background:rgba(31,138,91,.15);color:var(--ok)}.st.np{background:rgba(212,60,60,.12);color:var(--bad)}
+.ic{background:none;border:0;color:var(--mut);cursor:pointer;padding:6px 8px;font:500 14px Inter;min-height:36px}
+.ic:hover{color:var(--ink)}
+.empty{padding:32px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.empty .btn{margin-top:12px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.warn{background:rgba(232,65,47,.1);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.desc{display:block;font-size:13px;color:var(--mut)}
+.pick{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pick h4{margin:0;padding:10px 14px;background:var(--zone);font:700 14px Archivo,sans-serif}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto 92px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.it b{font-weight:600}.it .pr{white-space:nowrap;color:var(--mut);font-size:14px}
+.it input{margin:0;text-align:center;padding:8px}
+.it.on{background:rgba(236,143,176,.1)}
+.vf{position:sticky;top:16px;background:var(--vf);color:#fff;border-radius:18px;padding:26px}
+.vf::before,.vf::after,.vf .c1,.vf .c2{content:"";position:absolute;width:26px;height:26px;border:3px solid rgba(255,255,255,.55)}
+.vf::before{top:12px;left:12px;border-right:0;border-bottom:0}.vf::after{top:12px;right:12px;border-left:0;border-bottom:0}
+.vf .c1{bottom:12px;left:12px;border-right:0;border-top:0}.vf .c2{bottom:12px;right:12px;border-left:0;border-top:0}
+.rec{display:flex;align-items:center;gap:8px;font:600 13px Inter;color:#f6c3d5}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--pink);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.rec i{animation:none}}
+.price{font:800 clamp(40px,6vw,58px)/1 Archivo,sans-serif;margin:14px 0 6px;white-space:nowrap}
+.sub{color:#b8bec8;font-size:14px}
+.brk{margin:16px 0;border-top:1px solid rgba(255,255,255,.15)}
+.brk div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.brk b{white-space:nowrap;font-weight:600}
+.vf input{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}.vf input::placeholder{color:#a9b6cf}
+.vf label{color:#b8bec8}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cli{border:1px solid var(--line);border-radius:14px;padding:16px}
+.cli h3{font-size:18px}
+.cli .tot{font:800 28px Archivo,sans-serif;margin:8px 0 4px;white-space:nowrap}
+.meter{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--zone);margin:10px 0 6px}
+.meter span{background:var(--ok)}
+.cli ul{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+.cli li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--line)}
+.cli li b{white-space:nowrap;font-weight:500}
+.cli li{align-items:flex-start}.cli li .st{min-height:28px;padding:3px 10px;font-size:12px;margin-top:2px}.cli .ac{display:flex;flex-direction:column;align-items:flex-end}.cli .ac .ic{min-height:30px;padding:2px 6px;font-size:13px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.add select{margin:0}
+[hidden]{display:none!important}
+.sheets{display:grid;gap:18px}
+#v-relatorio{max-width:1440px}
+.sheet{container-type:inline-size;width:100%;background:#fff;color:#15171c;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px rgba(19,42,79,.12);font-family:Helvetica,Arial,sans-serif}
+.sh-in{--pt:calc(100cqw/595);position:relative;min-height:calc(842*var(--pt));padding:calc(30*var(--pt)) calc(40*var(--pt)) calc(48*var(--pt));font-size:calc(8*var(--pt));line-height:1.15}
+.sh-h{display:flex;justify-content:space-between;align-items:flex-start;height:calc(56*var(--pt));border-bottom:calc(1.2*var(--pt)) solid #1c3a6e;margin-bottom:calc(20*var(--pt))}
+.sh-h img{width:calc(56*var(--pt));height:calc(46*var(--pt))}
+.sh-h div{text-align:right;padding-top:calc(9*var(--pt))}.sh-h b{display:block;font-size:calc(13.5*var(--pt));color:#1c3a6e;margin-bottom:calc(3*var(--pt))}.sh-h span{font-size:calc(8.5*var(--pt));color:#5a6377;white-space:pre}
+.sh-c{font-size:calc(11*var(--pt));font-weight:700;color:#1c3a6e;margin:0 0 calc(5*var(--pt))}
+.sh-t{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:calc(16*var(--pt));font-size:calc(8*var(--pt))}
+.sh-t th,.sh-t td{padding:calc(4.5*var(--pt));border:0;text-align:left;font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-t td.sv{white-space:normal}.sh-d{display:block;font-size:calc(7*var(--pt));color:#5a6377;margin-top:calc(1.5*var(--pt))}
+.sh-t th{background:#1c3a6e;color:#fff;font-weight:700}.sh-t .n{text-align:right}
+.sh-t tbody td{border-bottom:calc(.5*var(--pt)) solid #e3e5ea}.sh-t tbody tr:nth-child(odd) td{background:#f5f5f5}.sh-t td.d{color:#b0315a}
+.sh-t tfoot td{background:#f3f5fa;color:#1c3a6e;font-weight:700}
+.sh-tot{display:flex;justify-content:space-between;align-items:center;height:calc(28*var(--pt));padding:0 calc(10*var(--pt));background:#f3f5fa;border-radius:calc(5*var(--pt));margin-top:calc(4*var(--pt))}
+.sh-tot span{font-size:calc(8.5*var(--pt));color:#5a6377;white-space:pre}.sh-tot b{font-size:calc(12*var(--pt));color:#1c3a6e}
+.sh-f{position:absolute;left:calc(40*var(--pt));right:calc(40*var(--pt));bottom:calc(20*var(--pt));display:flex;justify-content:space-between;font-size:calc(7*var(--pt));color:#5a6377}
+.sheets .empty{background:var(--bg)}
+.rgrid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rsel{position:sticky;top:16px}.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.rhead h3{margin:0}
+.rclis{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.rclis label,.chk{display:flex;align-items:center;gap:10px;padding:10px 12px;color:var(--ink);font-size:15px;cursor:pointer}
+.rclis label+label{border-top:1px solid var(--line)}.rclis label span{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rclis input,.chk input{width:18px;height:18px;min-height:0;margin:0;flex:none}
+.chk{padding:12px 0 0}
+.paper{background:#fff;color:#15171c;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,36px);box-shadow:0 10px 30px rgba(19,42,79,.08);font-size:14px}
+.paper .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid #1c3a6e;padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap}
+.paper .ph img{height:64px;width:auto}.paper .ph div{text-align:right;color:#5a6377;font-size:13px}.paper .ph b{display:block;color:#1c3a6e;font:700 18px Archivo,sans-serif}
+.paper h4{font:700 16px Archivo,sans-serif;color:#1c3a6e;margin:22px 0 8px}
+.paper table{font-size:13px}.paper th{color:#5a6377;border-color:#e3e5ea}.paper td{padding:8px 10px;border-color:#eef0f3}
+.paper .sub td{font-weight:600;border-bottom:0}.paper .sub td.n{color:#1c3a6e}
+.paper .dsc{color:#b0315a}
+.paper .gt{margin-top:22px;padding:14px 16px;background:#f3f5fa;border-radius:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.paper .gt b{font:800 22px Archivo,sans-serif;color:#1c3a6e;white-space:nowrap}
+.paper .empty{border-color:#e3e5ea}
+:root{--vf:#132a4f;--tab:#cfd6e4;--cntbg:rgba(255,255,255,.14);--hd:#fff}
+.top{color:var(--hd)}
+.skin{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .15s}
+.skin:hover,.skin:focus-visible{opacity:1}
+.skin i{width:16px;height:16px;border-radius:50%;background:#efecd9;box-shadow:0 0 0 2px var(--cntbg),inset 0 0 0 1px rgba(0,0,0,.2)}
+:root[data-skin=bege] .skin i{background:#132a4f}
+:root[data-skin=bege]{color-scheme:light;--band:#efecd9;--bg:#fbfaf3;--ink:#132a4f;--mut:#5a6377;--line:#e3dfc8;--zone:#f3f0e0;--rec:#1c3a6e;--tab:#3d4f73;--cntbg:rgba(19,42,79,.09);--hd:#132a4f}
+::selection{background:rgba(236,143,176,.35)}
+html{accent-color:var(--rec);caret-color:var(--rec)}
+.price,.kpi b,.cli .tot,td.n,.it .pr,.brk b,.cli li b,.ftot{font-variant-numeric:tabular-nums}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23878d99' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+.vf select{background-color:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}.vf select option{color:#15171c}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
+.btn{transition:background-color .15s,transform .1s}.btn:hover{background:color-mix(in srgb,var(--rec) 85%,#000)}.btn:active{transform:translateY(1px)}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.btn:disabled:hover{background:var(--rec)}
+tbody tr{transition:background-color .12s}tbody tr:hover{background:var(--zone)}
+.st{transition:filter .12s}.st:hover{filter:brightness(.92)}
+.warnband{padding-top:16px;padding-bottom:0}.warnband:not([hidden]){display:block}
+#dbwarn{background:rgba(232,65,47,.1);border-radius:10px;margin-top:16px;padding:10px 14px;font-size:14px;max-width:calc(1240px - 10vw)}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.g6 .s1{grid-column:span 1}.g6 .s2{grid-column:span 2}.g6 .s3{grid-column:span 3}
+@media(max-width:700px){.g6 .s1,.g6 .s2,.g6 .s3{grid-column:span 3}}
+.act{align-items:center}.ftot{margin-left:auto;font:700 18px Archivo,sans-serif}
+.cnt{display:inline-block;min-width:20px;margin-left:7px;padding:0 6px;border-radius:99px;background:var(--cntbg);font-size:12px;line-height:20px;text-align:center}
+.cnt:empty{display:none}.tabs button[aria-selected=true] .cnt{background:var(--zone)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.qty button{width:34px;min-height:42px;border:0;background:none;color:var(--ink);font:600 18px Inter;cursor:pointer}.qty button:hover{background:var(--zone)}
+.qty input{border:0;border-radius:0;width:44px;min-height:42px;padding:0;-moz-appearance:textfield}.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.it{grid-template-columns:minmax(0,1fr) auto auto}
+.it.on .qty{border-color:var(--pink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--vf);color:#fff;padding:12px 18px;border-radius:12px;font:600 14px Inter;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1);z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:var(--bad)}
+.vf .btn:not(.ghost){background:var(--pink);color:#132a4f}.vf .btn:not(.ghost):hover{background:#e47aa0}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.top{padding-top:18px;border-bottom:1px solid var(--line)}.vf{border:1px solid color-mix(in srgb,#fff 8%,transparent)}.brand h1{line-height:0}.logo{display:block;height:clamp(76px,10vw,108px);width:auto}
+@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr) auto}.it .pr{grid-column:1}.ftot{margin-left:0;width:100%}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1><img class="logo" id="logo" src="logo-light.png" alt="Lente da Alma · Foto e vídeo" width="290" height="240"></h1>
+    <button type="button" class="skin" id="skin" aria-label="Mudar para fundo bege" title="Mudar para fundo bege"><i></i></button></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="precos" aria-selected="true">Tabela de preços<span class="cnt" id="n-precos"></span></button>
+    <button role="tab" data-v="orcamento" aria-selected="false">Orçamento</button>
+    <button role="tab" data-v="clientes" aria-selected="false">Clientes<span class="cnt" id="n-clientes"></span></button>
+    <button role="tab" data-v="servicos" aria-selected="false">Serviços<span class="cnt" id="n-servicos"></span></button>
+    <button role="tab" data-v="relatorio" aria-selected="false">Relatório</button>
+  </nav>
+</header>
+
+<main>
+<div class="band warnband" id="dbwarn" role="alert" hidden></div>
+
+<section id="v-precos" class="band">
+  <h2>Tabela de preços</h2>
+  <p class="lead">Cadastre cada serviço que você vende com o preço fixo.</p>
+  <form class="form" id="fp">
+    <h3 id="fp-title">Novo serviço na tabela</h3>
+    <div class="row">
+      <label>Nome do serviço<input id="fp-nome" required placeholder="Ex.: Vídeo reels até 60s"></label>
+      <label>Categoria<select id="fp-tipo"></select></label>
+      <label>Preço fixo (R$)<input type="number" id="fp-preco" min="0" step="0.01" required></label>
+      <label>Cobrado por<select id="fp-un"><option>unidade</option><option>hora</option><option>diária</option><option>mês</option><option>pacote</option></select></label>
+    </div>
+    <label style="margin-top:12px">O que inclui (opcional)<input id="fp-desc" placeholder="Ex.: roteiro, 1 dia de gravação, edição e 2 revisões"></label>
+    <div class="act"><button class="btn">Salvar na tabela</button><button type="button" class="btn ghost" id="fp-cancel" hidden>Cancelar edição</button></div>
+  </form>
+  <div id="lista-precos"></div>
+</section>
+
+<section id="v-orcamento" class="band" hidden>
+  <h2>Orçamento por cliente</h2>
+  <p class="lead">Marque as quantidades dos serviços da tabela e veja na hora quanto o cliente vai pagar.</p>
+  <div class="grid">
+    <div id="pick"></div>
+    <aside class="vf" aria-live="polite">
+      <span class="c1"></span><span class="c2"></span>
+      <div class="rec"><i></i><span id="o-cli">Orçamento</span></div>
+      <div class="price" id="o-total">R$ 0,00</div>
+      <div class="sub" id="o-sub">Nenhum item escolhido</div>
+      <div class="brk" id="o-brk"></div>
+      <div class="row">
+        <label>Cliente já cadastrado<select id="o-sel" class="cli-sel"></select></label>
+        <label>Ou novo cliente<input id="o-nome" placeholder="Nome do cliente"></label>
+        <label>Desconto (%)<input type="number" id="o-desc" min="0" max="90" step="1" value="0"></label>
+      </div>
+      <div class="act"><button class="btn" id="o-save" disabled>Salvar para o cliente</button><button class="btn ghost" id="o-copy" type="button" disabled>Copiar orçamento</button></div>
+      <div class="sub" id="o-msg" style="margin-top:8px"></div>
+    </aside>
+  </div>
+</section>
+
+<section id="v-clientes" class="band" hidden>
+  <h2>Quanto cada cliente paga</h2>
+  <p class="lead">Soma dos serviços de cada cliente.</p>
+  <div class="kpis" id="kpis-cli"></div>
+  <div class="bar2"><label>Buscar cliente<input id="qc"></label><label>Mês<input type="month" id="mc"></label></div>
+  <div id="lista-cli"></div>
+</section>
+
+<section id="v-servicos" class="band" hidden>
+  <h2>Serviços</h2>
+  <p class="lead">Cada trabalho com cliente, tipo, preço, data e status.</p>
+  <div class="kpis" id="kpis"></div>
+  <form class="form" id="f">
+    <h3 id="f-title">Novo serviço</h3>
+    <div class="g6">
+      <label class="s3">Cliente já cadastrado<select id="f-sel" class="cli-sel"></select></label>
+      <label class="s3">Ou novo cliente<input id="f-cli" required placeholder="Nome do cliente"></label>
+      <label class="s3">Serviço da tabela<select id="f-cat"></select></label>
+      <label class="s1">Quantidade<input type="number" id="f-qtd" min="1" step="1" value="1" required></label>
+      <label class="s2">Preço unitário (R$)<input type="number" id="f-preco" min="0" step="0.01" required></label>
+      <label class="s3">Data<input type="date" id="f-data" required></label>
+      <label class="s3">Status<select id="f-status"><option value="nao">Não postado</option><option value="postado">Postado</option></select></label>
+    </div>
+    <div class="act"><button class="btn">Salvar</button><span class="ftot" id="f-tot"></span><button type="button" class="btn ghost" id="f-cancel" hidden>Cancelar edição</button></div>
+  </form>
+  <div class="bar2">
+    <label>Buscar<input id="q" placeholder="Cliente ou serviço"></label>
+    <label>Tipo<select id="ft"><option value="">Todos</option></select></label>
+    <label>Status<select id="fs"><option value="">Todos</option><option value="nao">Não postado</option><option value="postado">Postado</option></select></label>
+    <label>Mês<input type="month" id="fm"></label>
+  </div>
+  <div id="lista"></div>
+</section>
+<section id="v-relatorio" class="band" hidden>
+  <h2>Relatório para clientes</h2>
+  <p class="lead">Escolha os clientes e o período.</p>
+  <div class="rgrid">
+    <div class="form rsel">
+      <div class="rhead"><h3>Clientes</h3><span><button type="button" class="ic" id="r-all">Todos</button><button type="button" class="ic" id="r-none">Nenhum</button></span></div>
+      <div id="r-clis" class="rclis"></div>
+      <div class="row" style="margin-top:14px">
+        <label>De<input type="date" id="r-de"></label>
+        <label>Até<input type="date" id="r-ate"></label>
+      </div>
+      <label style="margin-top:12px">Status<select id="r-st"><option value="">Todos os serviços</option><option value="nao">Só não postados</option><option value="postado">Só postados</option></select></label>
+      <div class="act" style="margin-top:16px"><button type="button" class="btn" id="r-pdf" disabled>Gerar PDF</button></div>
+      <div class="note" id="r-msg"></div>
+    </div>
+    <div class="sheets" id="r-prev"></div>
+  </div>
+</section>
+<p class="note band" id="sync" style="padding-top:0">Carregando…</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const TIPOS={filmagem:'Filmagem',design:'Design',marketing:'Marketing'};
+const EXEMPLOS=[
+  {nome:'Vídeo reels até 60s',tipo:'filmagem',preco:350,un:'unidade',desc:'Gravação curta + edição'},
+  {nome:'Diária de filmagem',tipo:'filmagem',preco:1200,un:'diária',desc:'Até 8 h de captação'},
+  {nome:'Vídeo institucional',tipo:'filmagem',preco:2500,un:'unidade',desc:'Roteiro, gravação e edição'},
+  {nome:'Logotipo',tipo:'design',preco:800,un:'unidade',desc:'3 propostas e 2 revisões'},
+  {nome:'Arte para post',tipo:'design',preco:60,un:'unidade',desc:''},
+  {nome:'Gestão de redes sociais',tipo:'marketing',preco:1500,un:'mês',desc:'12 posts e relatório mensal'},
+  {nome:'Gestão de tráfego pago',tipo:'marketing',preco:900,un:'mês',desc:'Verba de anúncios à parte'}];
+const $=id=>document.getElementById(id);
+const brl=v=>(isFinite(v)?+v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtData=s=>{const p=String(s||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:''};
+const r2=v=>Math.round((+v||0)*100)/100;
+const soma=a=>a.reduce((t,s)=>t+(+s.preco||0),0);
+const Q=s=>Math.max(1,Math.round(+s.qtd||1));
+const U=s=>s.unit!=null?+s.unit:(+s.preco||0)/Q(s);
+const nomeS=s=>{const c=s.catId&&cat.find(x=>x.id===s.catId);return c?c.nome:(s.servico||'Serviço')};
+const somaQ=a=>a.reduce((t,s)=>t+Q(s),0);
+let db=null,cat=[],serv=[],qtd={},editP=null,editS=null,confirmDel=null;
+const tipoOpts=Object.entries(TIPOS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+$('fp-tipo').innerHTML=tipoOpts;$('ft').innerHTML+=tipoOpts;$('f-data').value=hoje();
+
+const VIEWS=['precos','orcamento','clientes','servicos','relatorio'];
+function show(v){if(!VIEWS.includes(v))v='precos';for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);for(const x of VIEWS)$('v-'+x).hidden=x!==v}
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{location.hash=b.dataset.v;show(b.dataset.v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+
+function erro(e){$('dbwarn').hidden=false;toast('Não foi possível salvar',true);$('dbwarn').textContent=e&&e.code==='quota_exceeded'?'Limite de armazenamento atingido: apague itens antigos para salvar novos.':'Não foi possível salvar. Tente de novo em instantes.'}
+function toast(t,bad){const el=$('toast');el.textContent=t;el.classList.toggle('bad',!!bad);el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+async function put(col,id,d){
+  d.atualizado=Date.now();
+  if(!db){const arr=col==='catalogo'?cat:serv;const i=id?arr.findIndex(x=>x.id===id):-1;if(i>=0)arr[i]={...arr[i],...d};else arr.push({id:'l'+Math.random().toString(36).slice(2),...d});renderAll();return true}
+  try{if(id)await db.collection(col).doc(id).set(d);else await db.collection(col).add(d);if(!put.quiet)toast(id?'Alterações salvas':'Salvo');return true}catch(e){erro(e);return false}
+}
+async function del(col,id){
+  if(!db){if(col==='catalogo')cat=cat.filter(x=>x.id!==id);else serv=serv.filter(x=>x.id!==id);renderAll();return}
+  try{await db.collection(col).doc(id).delete();toast('Removido')}catch(e){erro(e)}
+}
+function delBtn(b,key,fn){if(confirmDel===key){confirmDel=null;fn()}else{confirmDel=key;b.textContent='Confirmar?';setTimeout(()=>{if(confirmDel===key){confirmDel=null;renderAll()}},3000)}}
+const strip=o=>{const {id,...d}=o;return d};
+
+function limpaP(){editP=null;$('fp').reset();$('fp-title').textContent='Novo serviço na tabela';$('fp-cancel').hidden=true}
+$('fp-cancel').addEventListener('click',limpaP);
+$('fp').addEventListener('submit',async e=>{e.preventDefault();
+  const d={nome:$('fp-nome').value.trim(),tipo:$('fp-tipo').value,preco:r2($('fp-preco').value),un:$('fp-un').value,desc:$('fp-desc').value.trim()};
+  if(d.nome&&await put('catalogo',editP,d))limpaP()});
+function catSort(){const o=Object.keys(TIPOS);return[...cat].sort((a,b)=>o.indexOf(a.tipo)-o.indexOf(b.tipo)||String(a.nome).localeCompare(String(b.nome)))}
+function renderPrecos(){
+  if(!cat.length){$('lista-precos').innerHTML=`<div class="empty">Sua tabela está vazia. Cadastre seus serviços acima ou comece com alguns exemplos e ajuste os preços.<br><button class="btn ghost" id="seed" type="button">Adicionar exemplos</button></div>`;return}
+  $('lista-precos').innerHTML=`<table class="stack"><thead><tr><th>Serviço</th><th>Categoria</th><th class="n">Preço fixo</th><th>Cobrado por</th><th></th></tr></thead><tbody>`+
+  catSort().map(c=>`<tr data-id="${esc(c.id)}"><td><b>${esc(c.nome)}</b>${c.desc?`<span class="desc">${esc(c.desc)}</span>`:''}</td><td><span class="tag">${esc(TIPOS[c.tipo]||c.tipo)}</span></td><td class="n"><b>${esc(brl(c.preco))}</b></td><td>${esc(c.un||'unidade')}</td><td style="white-space:nowrap"><button class="ic" data-a="ed">Editar</button><button class="ic" data-a="del">Excluir</button></td></tr>`).join('')+'</tbody></table>';
+}
+$('lista-precos').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='seed'){b.disabled=true;put.quiet=1;for(const x of EXEMPLOS)await put('catalogo',null,{...x});put.quiet=0;toast('Exemplos adicionados');return}
+  const id=b.closest('tr').dataset.id,c=cat.find(x=>x.id===id);if(!c)return;
+  if(b.dataset.a==='ed'){editP=id;$('fp-nome').value=c.nome;$('fp-tipo').value=c.tipo;$('fp-preco').value=c.preco;$('fp-un').value=c.un||'unidade';$('fp-desc').value=c.desc||'';$('fp-title').textContent='Editando serviço da tabela';$('fp-cancel').hidden=false;$('fp').scrollIntoView({behavior:'smooth'})}
+  if(b.dataset.a==='del')delBtn(b,'c'+id,()=>del('catalogo',id));
+});
+
+function renderPick(){
+  if(!cat.length){$('pick').innerHTML='<div class="empty">Cadastre serviços na Tabela de preços para montar orçamentos.</div>';return}
+  $('pick').innerHTML=Object.entries(TIPOS).map(([k,n])=>{const it=catSort().filter(c=>c.tipo===k);if(!it.length)return'';
+    return`<div class="pick" style="margin-bottom:14px"><h4>${n}</h4>`+it.map(c=>`<div class="it${qtd[c.id]>0?' on':''}"><div><b>${esc(c.nome)}</b>${c.desc?`<span class="desc">${esc(c.desc)}</span>`:''}</div><span class="pr">${esc(brl(c.preco))} / ${esc(c.un||'unidade')}</span><span class="qty"><button type="button" data-d="-1" data-k="${esc(c.id)}" aria-label="Menos ${esc(c.nome)}">−</button><input type="number" min="0" step="1" inputmode="numeric" aria-label="Quantidade de ${esc(c.nome)}" data-q="${esc(c.id)}" value="${qtd[c.id]||''}" placeholder="0"><button type="button" data-d="1" data-k="${esc(c.id)}" aria-label="Mais ${esc(c.nome)}">+</button></span></div>`).join('')+'</div>'}).join('');
+}
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const id=b.dataset.k,v=Math.max(0,(qtd[id]||0)+(+b.dataset.d));qtd[id]=v;const inp=b.parentNode.querySelector('input');inp.value=v||'';b.closest('.it').classList.toggle('on',v>0);calcO()});
+$('pick').addEventListener('input',e=>{const id=e.target.dataset.q;if(!id)return;qtd[id]=Math.max(0,parseFloat(e.target.value)||0);e.target.closest('.it').classList.toggle('on',qtd[id]>0);calcO()});
+function itensO(){return cat.filter(c=>qtd[c.id]>0).map(c=>({c,q:qtd[c.id],v:qtd[c.id]*(+c.preco||0)}))}
+function calcO(){
+  const it=itensO(),sub=it.reduce((t,x)=>t+x.v,0),dp=Math.min(90,Math.max(0,parseFloat($('o-desc').value)||0)),dv=sub*dp/100;
+  const nome=$('o-nome').value.trim();
+  $('o-cli').textContent=nome?'Orçamento · '+nome:'Orçamento';
+  $('o-total').textContent=brl(sub-dv);
+  $('o-sub').textContent=it.length?it.length+(it.length>1?' serviços':' serviço')+(dv?' · desconto de '+brl(dv):''):'Nenhum item escolhido';
+  $('o-brk').innerHTML=it.map(x=>`<div><span>${esc(x.q)}× ${esc(x.c.nome)}</span><b>${esc(brl(x.v))}</b></div>`).join('')+(dv?`<div><span>Desconto (${dp}%)</span><b>−${esc(brl(dv))}</b></div>`:'');
+  $('o-save').disabled=!it.length||!nome;$('o-msg').textContent=it.length&&!nome?'Escolha ou digite o cliente para salvar.':($('o-msg').textContent.startsWith('Escolha')?'':$('o-msg').textContent);$('o-copy').disabled=!it.length;
+  return{it,sub,dp,dv,nome};
+}
+$('o-nome').addEventListener('input',calcO);$('o-desc').addEventListener('input',calcO);
+$('o-copy').addEventListener('click',async()=>{const o=calcO();const t=`Orçamento Lente da Alma${o.nome?' · '+o.nome:''}\n`+o.it.map(x=>`${x.q}× ${x.c.nome}: ${brl(x.v)}`).join('\n')+(o.dv?`\nDesconto (${o.dp}%): −${brl(o.dv)}`:'')+`\nTotal: ${brl(o.sub-o.dv)}`;
+  try{await navigator.clipboard.writeText(t);$('o-msg').textContent='Orçamento copiado. Cole no WhatsApp ou e-mail.'}catch{$('o-msg').textContent='Não foi possível copiar neste navegador.'}});
+$('o-save').addEventListener('click',async()=>{const o=calcO();if(!o.it.length||!o.nome)return;$('o-save').disabled=true;let ok=true;
+  put.quiet=1;for(const x of o.it){const q=Math.max(1,Math.round(x.q)),u=r2((+x.c.preco||0)*(1-o.dp/100));ok=await put('servicos',null,{cliente:o.nome,servico:x.c.nome,catId:x.c.id,tipo:x.c.tipo,qtd:q,cheio:r2(x.c.preco),desc:o.dp,unit:u,preco:r2(u*q),data:hoje(),status:'nao'})&&ok}
+  put.quiet=0;if(ok)toast('Orçamento salvo para '+o.nome);$('o-msg').textContent=ok?'Salvo em Serviços para '+o.nome+'.':'Alguns itens não foram salvos.';if(ok){qtd={};$('o-nome').value='';$('o-desc').value=0;renderPick()}calcO()});
+
+for(const id of['qc','mc'])$(id).addEventListener('input',renderCli);
+function renderCli(){
+  const q=$('qc').value.trim().toLowerCase(),m=$('mc').value,g={};
+  for(const s of serv){if(m&&!String(s.data).startsWith(m))continue;const k=String(s.cliente||'Sem cliente');(g[k]=g[k]||[]).push(s)}
+  const cl=Object.entries(g).filter(([k])=>!q||k.toLowerCase().includes(q)).map(([k,a])=>({k,a,t:soma(a),p:soma(a.filter(s=>s.status==='postado'))})).sort((x,y)=>y.t-x.t);
+  const tot=cl.reduce((t,c)=>t+c.t,0);
+  $('kpis-cli').innerHTML=[['Clientes',cl.length],['Total dos clientes',brl(tot)],['Média por cliente',brl(cl.length?tot/cl.length:0)],['Maior cliente',cl[0]?cl[0].k:'—']].map(([l,v])=>`<div class="kpi"><span>${l}</span><b style="overflow:hidden;text-overflow:ellipsis">${esc(v)}</b></div>`).join('');
+  if(!cl.length){$('lista-cli').innerHTML=`<div class="empty">${serv.length?'Nenhum cliente com esses filtros.':'Nenhum cliente ainda. Monte um orçamento ou cadastre um serviço.'}</div>`;return}
+  $('lista-cli').innerHTML='<div class="cards">'+cl.map(c=>{const it=[...c.a].sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+    return`<article class="cli"><h3>${esc(c.k)}</h3><div class="tot">${esc(brl(c.t))}</div><div class="meter"><span style="width:${c.t?c.p/c.t*100:0}%"></span></div><div class="desc">${somaQ(c.a)} ${somaQ(c.a)>1?'serviços':'serviço'} · postado ${esc(brl(c.p))} · falta ${esc(brl(c.t-c.p))}</div><ul>${it.map(s=>`<li data-id="${esc(s.id)}"><span><b style="font-weight:700">${Q(s)}×</b> ${esc(nomeS(s))}<span class="desc">${esc(fmtData(s.data))} · <button class="st ${s.status==='postado'?'p':'np'}" data-a="st">${s.status==='postado'?'Postado':'Não postado'}</button></span></span><span class="ac"><b>${esc(brl(s.preco))}</b><span><button class="ic" data-a="ed">Editar</button><button class="ic" data-a="del">Remover</button></span></span></li>`).join('')}</ul></article>`}).join('')+'</div>';
+}
+
+function renderCatSel(){const cur=$('f-cat').value;$('f-cat').innerHTML='<option value="">Outro (fora da tabela)</option>'+catSort().map(c=>`<option value="${esc(c.id)}">${esc(c.nome)} · ${esc(brl(c.preco))}</option>`).join('');if(cur)$('f-cat').value=cur}
+$('f-cat').addEventListener('change',()=>{const c=cat.find(x=>x.id===$('f-cat').value);if(c)$('f-preco').value=c.preco});
+function limpaS(){editS=null;$('f').reset();$('f-data').value=hoje();$('f-title').textContent='Novo serviço';$('f-cancel').hidden=true}
+$('f-cancel').addEventListener('click',limpaS);
+$('f').addEventListener('submit',async e=>{e.preventDefault();const c=cat.find(x=>x.id===$('f-cat').value),old=editS&&serv.find(x=>x.id===editS);
+  const d={cheio:c?r2(c.preco):(old&&old.cheio!=null&&!old.catId?old.cheio:r2($('f-preco').value)),cliente:$('f-cli').value.trim(),servico:c?c.nome:(old&&!old.catId?old.servico:'Serviço avulso'),catId:c?c.id:'',tipo:c?c.tipo:(old?old.tipo:''),qtd:Math.max(1,Math.round(+$('f-qtd').value||1)),unit:r2($('f-preco').value),preco:r2(r2($('f-preco').value)*Math.max(1,Math.round(+$('f-qtd').value||1))),data:$('f-data').value,status:$('f-status').value};
+  if(d.cliente&&d.data&&await put('servicos',editS,d))limpaS()});
+for(const id of['q','ft','fs','fm'])$(id).addEventListener('input',renderServ);
+function renderServ(){
+  const q=$('q').value.trim().toLowerCase(),ft=$('ft').value,fs=$('fs').value,fm=$('fm').value;
+  const vis=serv.filter(s=>(!q||(String(s.cliente)+' '+nomeS(s)).toLowerCase().includes(q))&&(!ft||s.tipo===ft)&&(!fs||s.status===fs)&&(!fm||String(s.data).startsWith(fm))).sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+  const pend=vis.filter(s=>s.status!=='postado');
+  $('kpis').innerHTML=[['Serviços',somaQ(vis)],['Valor total',brl(soma(vis))],['Não postados',pend.length+' · '+brl(soma(pend))],['Postados',(vis.length-pend.length)+'']].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${esc(v)}</b></div>`).join('');
+  if(!vis.length){$('lista').innerHTML=`<div class="empty">${serv.length?'Nenhum serviço com esses filtros.':'Nenhum serviço ainda.'}</div>`;return}
+  $('lista').innerHTML=`<table class="stack"><thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Tipo</th><th class="n">Qtd</th><th class="n">Total</th><th>Status</th><th></th></tr></thead><tbody>`+
+  vis.map(s=>`<tr data-id="${esc(s.id)}"><td style="white-space:nowrap">${esc(fmtData(s.data))}</td><td><b>${esc(s.cliente)}</b></td><td>${esc(nomeS(s))}</td><td>${s.tipo?`<span class="tag">${esc(TIPOS[s.tipo]||s.tipo)}</span>`:''}</td><td class="n">${Q(s)}</td><td class="n">${esc(brl(s.preco))}${Q(s)>1?`<span class="desc">${esc(brl(U(s)))} cada</span>`:''}</td><td><button class="st ${s.status==='postado'?'p':'np'}" data-a="st">${s.status==='postado'?'Postado':'Não postado'}</button></td><td style="white-space:nowrap"><button class="ic" data-a="ed">Editar</button><button class="ic" data-a="del">Excluir</button></td></tr>`).join('')+'</tbody></table>';
+}
+function acaoServ(e){const b=e.target.closest('button[data-a]');if(!b)return;const row=b.closest('[data-id]');if(!row)return;const id=row.dataset.id,s=serv.find(x=>x.id===id);if(!s)return;
+  if(b.dataset.a==='st')put('servicos',id,{...strip(s),status:s.status==='postado'?'nao':'postado'});
+  if(b.dataset.a==='ed'){editS=id;location.hash='servicos';show('servicos');$('f-cli').value=s.cliente||'';$('f-sel').value=clientes().includes(s.cliente)?s.cliente:'';$('f-cat').value=cat.some(c=>c.id===s.catId)?s.catId:'';$('f-preco').value=r2(U(s));$('f-qtd').value=Q(s);fTot();$('f-data').value=s.data;$('f-status').value=s.status;$('f-title').textContent='Editando serviço';$('f-cancel').hidden=false;$('f').scrollIntoView?.({behavior:'smooth'})}
+  if(b.dataset.a==='del')delBtn(b,'s'+id,()=>del('servicos',id));
+}
+$('lista').addEventListener('click',acaoServ);$('lista-cli').addEventListener('click',acaoServ);
+
+const clientes=()=>[...new Set(serv.map(s=>String(s.cliente||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+function renderCliSel(){const cs=clientes();for(const [sid,iid] of [['o-sel','o-nome'],['f-sel','f-cli']]){const el=$(sid),cur=$(iid).value.trim();
+  el.innerHTML='<option value="">Escolha um cliente…</option>'+cs.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');el.value=cs.includes(cur)?cur:''}}
+for(const [sid,iid] of [['o-sel','o-nome'],['f-sel','f-cli']]){
+  $(sid).addEventListener('change',()=>{$(iid).value=$(sid).value;calcO()});
+  $(iid).addEventListener('input',()=>{const v=$(iid).value.trim();$(sid).value=clientes().includes(v)?v:''})}
+function fTot(){const q=Math.max(1,Math.round(+$('f-qtd').value||1)),u=+$('f-preco').value||0;$('f-tot').textContent=u?'Total: '+brl(q*u):''}
+for(const id of['f-qtd','f-preco'])$(id).addEventListener('input',fTot);$('f-cat').addEventListener('change',fTot);$('f').addEventListener('reset',()=>setTimeout(fTot));
+function setSkin(k){if(k!=='bege')k='azul';document.documentElement.dataset.skin=k;$('logo').src=k==='bege'?'logo.png':'logo-light.png';const t=k==='bege'?'Mudar para fundo azul':'Mudar para fundo bege';$('skin').title=t;$('skin').setAttribute('aria-label',t);try{localStorage.setItem('lda-skin',k)}catch{}}
+$('skin').addEventListener('click',()=>setSkin(document.documentElement.dataset.skin==='bege'?'azul':'bege'));
+try{setSkin(localStorage.getItem('lda-skin'))}catch{setSkin('azul')}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(editS)limpaS();if(editP)limpaP()}});
+/* relatório */
+let rSel=new Set(),rInit=false;/* rInit: o usuário já mexeu na seleção */
+const cheioDe=s=>{if(s.cheio!=null)return +s.cheio;const c=cat.find(x=>x.id===s.catId);const u=U(s);return c&&+c.preco>u?+c.preco:u};
+const linha=s=>{const q=Q(s),u=U(s),ch=Math.max(cheioDe(s),u);const cc=s.catId&&cat.find(x=>x.id===s.catId);return{serv:nomeS(s),info:cc&&cc.desc?String(cc.desc):'',data:s.data,status:s.status,q,ch,bruto:r2(ch*q),desc:r2((ch-u)*q),total:r2(+s.preco||u*q)}};
+function rDados(){const de=$('r-de').value,ate=$('r-ate').value,st=$('r-st').value;
+  return clientes().filter(c=>rSel.has(c)).map(c=>{const it=serv.filter(s=>s.cliente===c&&(!de||s.data>=de)&&(!ate||s.data<=ate)&&(!st||s.status===st)).sort((a,b)=>String(a.data).localeCompare(String(b.data))).map(linha);
+    const t=k=>r2(it.reduce((a,x)=>a+x[k],0));return{c,it,bruto:t('bruto'),desc:t('desc'),total:t('total'),q:it.reduce((a,x)=>a+x.q,0)}}).filter(g=>g.it.length)}
+function periodo(){const de=$('r-de').value,ate=$('r-ate').value;return de&&ate?fmtData(de)+' a '+fmtData(ate):de?'A partir de '+fmtData(de):ate?'Até '+fmtData(ate):'Todo o período'}
+function renderRel(){
+  const cs=clientes();if(!rInit)rSel=new Set(cs);
+  for(const c of[...rSel])if(!cs.includes(c))rSel.delete(c);
+  $('r-clis').innerHTML=cs.length?cs.map(c=>{const n=somaQ(serv.filter(s=>s.cliente===c));return`<label><input type="checkbox" data-c="${esc(c)}"${rSel.has(c)?' checked':''}>${esc(c)}<span>${n} ${n>1?'serviços':'serviço'}</span></label>`}).join(''):'<div class="note" style="padding:12px">Nenhum cliente ainda.</div>';
+  const g=rDados();$('r-pdf').disabled=!g.length;
+  if(!g.length){$('r-prev').innerHTML=`<div class="empty">${!clientes().length?'Quando houver serviços lançados, a prévia do relatório aparece aqui.':rSel.size?'Nenhum serviço desses clientes no período escolhido.':'Selecione pelo menos um cliente.'}</div>`;return}
+  const porPag=false,T=k=>r2(g.reduce((a,x)=>a+x[k],0));
+  const cab=`<div class="sh-h"><img src="logo-pdf.jpg" alt="Lente da Alma"><div><b>Relatório de serviços</b><span>${esc(periodo())}  |  Emitido em ${esc(fmtData(hoje()))}</span></div></div>`;
+  const tab=x=>`<div class="sh-c">Cliente: ${esc(x.c)}</div><table class="sh-t"><colgroup><col style="width:calc(53*var(--pt))"><col><col style="width:calc(29*var(--pt))"><col style="width:calc(66*var(--pt))"><col style="width:calc(61*var(--pt))"><col style="width:calc(66*var(--pt))"></colgroup><thead><tr><th>Data</th><th>Serviço</th><th class="n">Qtd</th><th class="n">Preço tabela</th><th class="n">Desconto</th><th class="n">Total</th></tr></thead><tbody>`+
+     x.it.map(l=>`<tr><td>${esc(fmtData(l.data))}</td><td class="sv">${esc(l.serv)}${l.info?`<span class="sh-d">${esc(l.info)}</span>`:''}</td><td class="n">${l.q}</td><td class="n">${esc(brl(l.ch))}</td><td class="n d">${l.desc?'- '+esc(brl(l.desc)):'-'}</td><td class="n">${esc(brl(l.total))}</td></tr>`).join('')+
+     `</tbody><tfoot><tr><td></td><td>Subtotal</td><td class="n">${x.q}</td><td class="n">${esc(brl(x.bruto))}</td><td class="n">${x.desc?'- '+esc(brl(x.desc)):'-'}</td><td class="n">${esc(brl(x.total))}</td></tr></tfoot></table>`;
+  const box=(rot,desc,tot)=>`<div class="sh-tot"><span>${esc(rot)}</span><b>${esc(brl(tot))}</b></div>`;
+  const pages=porPag?g.map(x=>cab+tab(x)+box('Total a pagar',x.desc,x.total)):[cab+g.map(tab).join('')+box(g.length>1?'Total geral':'Total a pagar',T('desc'),T('total'))];
+  $('r-prev').innerHTML=pages.map((h,i)=>`<div class="sheet"><div class="sh-in">${h}<div class="sh-f"><span>Lente da Alma  |  Foto e vídeo</span><span>${i+1}/${pages.length}</span></div></div></div>`).join('');
+}
+const x0=g=>g[0].desc?' · desconto de '+esc(brl(g[0].desc)):'';
+$('r-clis').addEventListener('change',e=>{const c=e.target.dataset.c;if(c==null)return;e.target.checked?rSel.add(c):rSel.delete(c);rInit=true;renderRel()});
+$('r-all').addEventListener('click',()=>{rSel=new Set(clientes());rInit=true;renderRel()});
+$('r-none').addEventListener('click',()=>{rSel.clear();rInit=true;renderRel()});
+for(const id of['r-de','r-ate','r-st'])$(id).addEventListener('input',renderRel);
+const loadJS=src=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+async function libsPDF(){if(window.jspdf&&window.jspdf.jsPDF.API.autoTable)return;
+  try{await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}catch{await loadJS('https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js')}
+  try{await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')}catch{await loadJS('https://unpkg.com/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js')}}
+async function logoURL(){try{const b=await (await fetch('logo-pdf.jpg')).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}catch{return null}}
+const pdfTxt=t=>String(t??'').replace(/[−–—]/g,'-').replace(/[^\x00-\xFF]/g,'');
+async function montarPDF(){
+  await libsPDF();const g=rDados();const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'a4',compress:true});const W=doc.internal.pageSize.getWidth(),M=40,NAVY=[28,58,110],GRAY=[90,99,119];
+  const logo=await logoURL();
+  const cab=()=>{if(logo)doc.addImage(logo,'JPEG',M,30,56,46,'logo');doc.setFont('helvetica','bold');doc.setFontSize(13.5);doc.setTextColor(...NAVY);doc.text('Relatório de serviços',W-M,50,{align:'right'});
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...GRAY);doc.text(pdfTxt(periodo())+'  |  Emitido em '+fmtData(hoje()),W-M,63,{align:'right'});doc.setDrawColor(...NAVY);doc.setLineWidth(1.2);doc.line(M,86,W-M,86);return 106};
+  let y=cab();const porPag=false;
+  g.forEach((x,i)=>{
+    if(i>0){if(porPag){doc.addPage();y=cab()}else y=doc.lastAutoTable.finalY+24}
+    if(y>doc.internal.pageSize.getHeight()-120){doc.addPage();y=cab()}
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...NAVY);doc.text(pdfTxt('Cliente: '+x.c),M,y);
+    doc.autoTable({startY:y+8,margin:{left:M,right:M},head:[['Data','Serviço','Qtd','Preço tabela','Desconto','Total']],
+      body:x.it.map(l=>[fmtData(l.data),l.info?pdfTxt(l.serv)+'\n'+pdfTxt(l.info):pdfTxt(l.serv),String(l.q),brl(l.ch),l.desc?'- '+brl(l.desc):'-',brl(l.total)]).map(r=>r.map(pdfTxt)),
+      foot:[['','Subtotal',String(x.q),pdfTxt(brl(x.bruto)),x.desc?pdfTxt('- '+brl(x.desc)):'-',pdfTxt(brl(x.total))]],
+      styles:{font:'helvetica',fontSize:8,cellPadding:4.5,textColor:[21,23,28],lineColor:[227,229,234],lineWidth:{bottom:.5}},
+      headStyles:{fillColor:NAVY,textColor:255,fontStyle:'bold'},footStyles:{fillColor:[243,245,250],textColor:NAVY,fontStyle:'bold'},
+      columnStyles:{0:{cellWidth:53},2:{halign:'right',cellWidth:29},3:{halign:'right',cellWidth:66},4:{halign:'right',cellWidth:61,textColor:[176,49,90]},5:{halign:'right',cellWidth:66}},
+      didParseCell:d=>{if((d.section==='head'||d.section==='foot')&&d.column.index>=2)d.cell.styles.halign='right'},
+      willDrawCell:d=>{if(d.section==='body'&&d.column.index===1&&x.it[d.row.index].info){d.cell._sv=true;d.cell.text=[]}},
+      didDrawCell:d=>{if(!d.cell._sv)return;const l=x.it[d.row.index],px=d.cell.padding('left'),pt=d.cell.padding('top'),w=d.cell.width-px-d.cell.padding('right');
+        doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(21,23,28);const n=doc.splitTextToSize(pdfTxt(l.serv),w);doc.text(n,d.cell.x+px,d.cell.y+pt+6.4);
+        doc.setFontSize(7);doc.setTextColor(...GRAY);doc.text(doc.splitTextToSize(pdfTxt(l.info),w),d.cell.x+px,d.cell.y+pt+6.4+n.length*9.2+1)}});
+    if(porPag||i===g.length-1){let fy=doc.lastAutoTable.finalY+20;if(fy>doc.internal.pageSize.getHeight()-60){doc.addPage();fy=cab()}
+      const tot=porPag?x:{total:r2(g.reduce((a,z)=>a+z.total,0)),desc:r2(g.reduce((a,z)=>a+z.desc,0))};
+      doc.setFillColor(243,245,250);doc.roundedRect(M,fy-13,W-2*M,28,5,5,'F');doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...GRAY);
+      doc.text(pdfTxt(porPag||g.length===1?'Total a pagar':'Total geral'),M+10,fy+4);
+      doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...NAVY);doc.text(pdfTxt(brl(tot.total)),W-M-10,fy+5,{align:'right'})}
+  });
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...GRAY);doc.text('Lente da Alma  |  Foto e vídeo',M,doc.internal.pageSize.getHeight()-24);doc.text(i+'/'+n,W-M,doc.internal.pageSize.getHeight()-24,{align:'right'})}
+  return doc.output('blob');
+}
+$('r-pdf').addEventListener('click',async()=>{const b=$('r-pdf');b.disabled=true;const old=b.textContent;b.textContent='Gerando…';$('r-msg').textContent='';
+  try{const blob=await montarPDF();const dl=window.claude?await window.claude.use('downloads'):null;
+    if(!dl){$('r-msg').textContent='O download não está disponível nesta visualização. Abra o site no Claude para baixar o PDF.';return}
+    const g=rDados();const nome='Relatorio-'+(g.length===1?g[0].c.normalize('NFD').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,''):'clientes')+'-'+hoje()+'.pdf';
+    await dl.save({filename:nome,data:blob});toast('PDF salvo')}
+  catch(e){$('r-msg').textContent=e&&e.code==='declined'?'Download cancelado.':e&&e.code==='rate_limited'?'Aguarde um instante e tente de novo.':'Não foi possível gerar o PDF. Verifique a conexão e tente de novo.'}
+  finally{b.textContent=old;b.disabled=!rDados().length}});
+function renderAll(){$('n-precos').textContent=cat.length||'';$('n-clientes').textContent=clientes().length||'';$('n-servicos').textContent=serv.length?somaQ(serv):'';renderPrecos();renderPick();calcO();renderCatSel();renderCliSel();renderCli();renderServ();renderRel()}
+renderAll();
+
+(async()=>{
+  try{db=window.claude?await window.claude.use('db'):null}catch{db=null}
+  if(!db){$('sync').textContent='Os dados não estão sendo salvos nesta visualização: abra a página logado no Claude para guardar tudo.';return}
+  let ok=0;const timer=setTimeout(()=>{$('sync').textContent='Não foi possível carregar os dados ainda. Verifique a conexão.'},10000);
+  const done=s=>{if(!s.metadata.fromCache&&++ok>=2){clearTimeout(timer);$('sync').textContent='Dados salvos e sincronizados.'}};
+  const fail=()=>{clearTimeout(timer);$('sync').textContent='A conexão com os dados foi perdida. Recarregue a página.'};
+  db.collection('catalogo').onSnapshot(s=>{cat=s.docs.map(d=>({id:d.id,...d.data()}));renderAll();done(s)},fail);
+  db.collection('servicos').onSnapshot(s=>{serv=s.docs.map(d=>({id:d.id,...d.data()}));renderAll();done(s)},fail);
+})();
+}
+</script>
+</body>
+</html>
